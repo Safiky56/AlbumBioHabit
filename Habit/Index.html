@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Los Ecosistemas y sus Habitantes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5DC;
+            color: #333333;
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 300px;
+            width: 100%;
+            max-width: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card {
+            background-color: #8FBC8F;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-weight: 900;
+            font-size: 4rem;
+            color: #2E8B57;
+            line-height: 1;
+        }
+        .arrow {
+            color: #2E8B57;
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-black mb-2">Hábitats: Maravillas y Fragilidades</h1>
+            <p class="text-lg md:text-xl text-gray-700">Un vistazo a la increíble diversidad de los ecosistemas y los desafíos que enfrentan.</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section id="habitas-acuaticos">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#2E8B57]">Ecosistemas Acuáticos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 text-black">Aguas Dulces Estancadas</h3>
+                            <p class="text-gray-800 mb-4">Lagos y charcos albergan organismos con gran resiliencia, como la hidra, capaz de sobrevivir a la contaminación. Estos hábitats son vitales, pero a menudo se ven afectados por desechos.</p>
+                        </div>
+                        <div class="text-center mt-4">
+                            <span class="text-6xl">💧</span>
+                            <p class="font-semibold mt-2 text-black">Ejemplo: Hidra</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-2xl font-bold mb-2 text-black">Arrecifes en Mares Tropicales</h3>
+                        <p class="text-gray-800 mb-4">Los arrecifes, como la Gran Barrera de Coral, son ecosistemas marinos de gran biodiversidad. Sin embargo, el calentamiento global provoca el blanqueamiento, una amenaza crítica para su supervivencia.</p>
+                        <div class="mt-6 p-4 bg-[#556B2F] rounded-lg text-white">
+                            <div class="flex flex-wrap items-center justify-center gap-4 text-center">
+                                <div class="flex flex-col items-center">
+                                    <span class="text-4xl">🌡️</span>
+                                    <p class="text-sm mt-1">Calentamiento Global</p>
+                                </div>
+                                <div class="arrow hidden sm:block">→</div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-4xl">⚠️</span>
+                                    <p class="text-sm mt-1">Blanqueamiento del Coral</p>
+                                </div>
+                                <div class="arrow hidden sm:block">→</div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-4xl">💀</span>
+                                    <p class="text-sm mt-1">Pérdida de Arrecifes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="amenazas-habitats">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#2E8B57]">Amenazas Globales por Tipo de Hábitat</h2>
+                <p class="text-center max-w-3xl mx-auto mb-10 text-gray-800">Diferentes hábitats enfrentan amenazas específicas que ponen en riesgo a sus habitantes. La proporción de hábitats amenazados en nuestra lista es del 50%, reflejando una crisis de biodiversidad.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="card">
+                        <h3 class="text-xl font-bold text-center mb-4 text-black">Hábitats Amenazados en la Muestra</h3>
+                        <div class="chart-container">
+                            <canvas id="threatenedSpeciesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-bold text-center mb-4 text-black">Principales Amenazas por Hábitat</h3>
+                        <div class="chart-container">
+                            <canvas id="threatLevelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="habitats-terrestres">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#2E8B57]">Ecosistemas Terrestres y Urbanos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card text-center">
+                        <h3 class="text-2xl font-bold mb-4 text-black">Lagos de Xochimilco</h3>
+                        <p class="text-gray-800 mb-6">Este hábitat lacustre único en México es el hogar del axolotl, una especie en peligro crítico. La urbanización y la contaminación del agua son las principales causas de su declive.</p>
+                        <div class="stat-number">10</div>
+                        <p class="text-lg font-semibold mt-2 text-black">Nivel de Amenaza del Hábitat</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 class="text-2xl font-bold mb-4 text-black">Sabanas y Bosques de África</h3>
+                        <p class="text-gray-800 mb-6">Grandes extensiones de sabana y bosque son el hogar del elefante africano. Sin embargo, la caza furtiva por el marfil ha diezmado sus poblaciones y amenaza su ecosistema.</p>
+                        <div class="stat-number">8</div>
+                        <p class="text-lg font-semibold mt-2 text-black">Nivel de Amenaza del Hábitat</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-400">
+            <p class="text-gray-600">CIC</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label) => {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#333333',
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const threatenedSpeciesCtx = document.getElementById('threatenedSpeciesChart').getContext('2d');
+        new Chart(threatenedSpeciesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Amenazados', 'No Amenazados'],
+                datasets: [{
+                    label: 'Proporción de Hábitats',
+                    data: [3, 3],
+                    backgroundColor: ['#2E8B57', '#8FBC8F'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                cutout: '60%',
+            }
+        });
+
+        const threatLevelCtx = document.getElementById('threatLevelChart').getContext('2d');
+        new Chart(threatLevelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Urbanización', 'Caza Furtiva', 'Calentamiento Global'].map(wrapLabel),
+                datasets: [{
+                    label: 'Impacto de la Amenaza (Índice)',
+                    data: [10, 8, 6],
+                    backgroundColor: ['#556B2F', '#8FBC8F', '#2E8B57'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(51, 51, 51, 0.2)'
+                        },
+                        ticks: {
+                            color: '#333333'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#333333',
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
